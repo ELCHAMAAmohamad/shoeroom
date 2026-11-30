@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modèle — ShoeRoom</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="entete">
+    <a href="index.html" class="logo">ShoeRoom</a>
+    <nav class="nav-principale">
+      <a href="annonces.html">Annonces</a>
+      <a href="boutique.html" class="actif">Boutique</a>
+      <a href="atelier.html">Atelier</a>
+    </nav>
+    <nav class="menu" id="menu">
+      <a href="connexion.html">Connexion</a>
+      <a href="inscription.html" class="lien-bouton">Inscription</a>
+    </nav>
+  </header>
+
+  <main class="page-detail">
+
+    <a href="boutique.html" class="lien-retour">← Retour à la boutique</a>
+
+    <!-- Message pendant le chargement ou si le modèle n'existe pas -->
+    <p class="message-page" id="message-page">Chargement…</p>
+
+    <!-- Le détail : caché tant que le modèle n'est pas chargé -->
+    <article class="detail" id="detail" hidden>
+
+      <!-- Colonne gauche : la photo -->
+      <div class="detail-photos">
+        <div class="photo-principale" id="photo-principale"></div>
+      </div>
+
+      <!-- Colonne droite : les informations et la commande -->
+      <div class="detail-infos">
+        <p class="ligne-marque">
+          <img class="logo-marque-mini" id="logo-marque" alt="" hidden>
+          <span class="carte-marque" id="detail-marque"></span>
+        </p>
+        <h1 id="detail-nom"></h1>
+        <p class="detail-prix" id="detail-prix"></p>
+        <p class="detail-description" id="detail-description"></p>
+
+        <h2>Choisissez votre pointure</h2>
+        <div class="choix-pointures" id="choix-pointures"></div>
+
+        <!-- Zone de commande : change selon qui regarde -->
+        <div class="zone-commande" id="zone-commande"></div>
+
+        <!-- Lien vers l'Atelier : seulement pour les modèles personnalisables -->
+        <a class="bouton-secondaire-clair" id="lien-atelier" hidden>Personnaliser dans l'Atelier</a>
+      </div>
+
+    </article>
+  </main>
+
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer class="pied">
+    <a href="index.html" class="logo">ShoeRoom</a>
+    <p class="pied-copyright">© 2026 ShoeRoom — Projet M1 IHM 2D</p>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/modele.js"></script>
+</body>
+</html>
