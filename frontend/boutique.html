@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boutique — ShoeRoom</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="entete">
+    <a href="index.html" class="logo">ShoeRoom</a>
+    <nav class="nav-principale">
+      <a href="annonces.html">Annonces</a>
+      <a href="boutique.html" class="actif">Boutique</a>
+      <a href="atelier.html">Atelier</a>
+    </nav>
+    <nav class="menu" id="menu">
+      <a href="connexion.html">Connexion</a>
+      <a href="inscription.html" class="lien-bouton">Inscription</a>
+    </nav>
+  </header>
+
+  <!-- ===== TITRE DE LA PAGE ===== -->
+  <section class="page-titre">
+    <h1>Boutique ShoeRoom</h1>
+    <p>Les modèles de nos marques, livrés chez vous dans votre pointure.</p>
+  </section>
+
+  <main class="page-boutique">
+
+    <!-- Filtres : marques (boutons), pointure, personnalisables -->
+    <div class="barre-filtres">
+      <div class="puces" id="filtres-marques" aria-label="Filtrer par marque">
+        <button type="button" class="puce actif" data-marque="">Toutes</button>
+      </div>
+
+      <div class="filtres-droite">
+        <label class="filtre-pointure" for="filtre-size">
+          Pointure
+          <select id="filtre-size">
+            <option value="">Toutes</option>
+          </select>
+        </label>
+        <label class="case">
+          <input type="checkbox" id="filtre-perso">
+          Personnalisables seulement
+        </label>
+      </div>
+    </div>
+
+    <!-- Liste des modèles (remplie par js/boutique.js) -->
+    <p class="compteur" id="compteur">Chargement…</p>
+    <div class="grille-annonces" id="grille-modeles"></div>
+
+  </main>
+
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer class="pied">
+    <a href="index.html" class="logo">ShoeRoom</a>
+    <p class="pied-copyright">© 2026 ShoeRoom — Projet M1 IHM 2D</p>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/boutique.js"></script>
+</body>
+</html>
