@@ -1,11 +1,12 @@
+-- Comptes de démonstration : mot de passe 123456 pour tous (enregistré chiffré avec bcrypt)
 INSERT INTO utilisateurs (id_util, nom_util, prenom_util, email_util, mot_de_passe_util, role_util, date_inscription_util) VALUES
-(1, 'ShoeRoom', 'Admin', 'mchamaa22@gmail.com', '123456', 'admin', '2026-11-01 09:00:00'),
-(2, 'El Chamaa', 'Mohamad', 'mohamad@exemple.fr', '123456', 'membre', '2026-11-02 10:15:00'),
-(3, 'Martin', 'Sara', 'sara@exemple.fr', '123456', 'membre', '2026-11-03 14:30:00'),
-(4, 'Bernard', 'Lucas', 'lucas@exemple.fr', '123456', 'membre', '2026-11-04 18:05:00'),
-(5, 'Moreau', 'Inès', 'ines@exemple.fr', '123456', 'membre', '2026-11-05 11:40:00'),
-(6, 'Lefèvre', 'Hugo', 'hugo@exemple.fr', '123456', 'membre', '2026-11-06 20:10:00'),
-(7, 'Dubois', 'Chloé', 'chloe@exemple.fr', '123456', 'membre', '2026-11-07 08:55:00');
+(1, 'ShoeRoom', 'Admin', 'admin@shoeroom.fr', '$2b$10$LgblVAdmDFDD3l6PLSptzeezJfQ/APm/rmXCuI7NhdjMZpNcCLaz.', 'admin', '2026-11-01 09:00:00'),
+(2, 'El Chamaa', 'Mohamad', 'mohamad@exemple.fr', '$2b$10$LgblVAdmDFDD3l6PLSptzeezJfQ/APm/rmXCuI7NhdjMZpNcCLaz.', 'membre', '2026-11-02 10:15:00'),
+(3, 'Martin', 'Sara', 'sara@exemple.fr', '$2b$10$LgblVAdmDFDD3l6PLSptzeezJfQ/APm/rmXCuI7NhdjMZpNcCLaz.', 'membre', '2026-11-03 14:30:00'),
+(4, 'Bernard', 'Lucas', 'lucas@exemple.fr', '$2b$10$LgblVAdmDFDD3l6PLSptzeezJfQ/APm/rmXCuI7NhdjMZpNcCLaz.', 'membre', '2026-11-04 18:05:00'),
+(5, 'Moreau', 'Inès', 'ines@exemple.fr', '$2b$10$LgblVAdmDFDD3l6PLSptzeezJfQ/APm/rmXCuI7NhdjMZpNcCLaz.', 'membre', '2026-11-05 11:40:00'),
+(6, 'Lefèvre', 'Hugo', 'hugo@exemple.fr', '$2b$10$LgblVAdmDFDD3l6PLSptzeezJfQ/APm/rmXCuI7NhdjMZpNcCLaz.', 'membre', '2026-11-06 20:10:00'),
+(7, 'Dubois', 'Chloé', 'chloe@exemple.fr', '$2b$10$LgblVAdmDFDD3l6PLSptzeezJfQ/APm/rmXCuI7NhdjMZpNcCLaz.', 'membre', '2026-11-07 08:55:00');
 
 -- 2. ANNONCES (12 annonces, dont 3 vendues)
 INSERT INTO annonces (id_annonce, titre_annonce, marque_annonce, size_annonce, prix_annonce, etat_annonce, description_annonce, statut_annonce, date_publication_annonce, id_vendeur_annonce) VALUES
