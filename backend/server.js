@@ -7,7 +7,8 @@ const pool = require("./db");                       // la connexion à la base (
 const authRoutes = require("./routes/authRoutes");       // les adresses des comptes (/api/inscription…)
 const annonceRoutes = require("./routes/annonceRoutes"); // les adresses des annonces (/api/annonces…)
 const compteRoutes = require("./routes/compteRoutes");   // les adresses de « Mon compte » (/api/moi/…)
-
+const boutiqueRoutes = require("./routes/boutiqueRoutes");            // les adresses de la boutique (/api/marques, /api/modeles, /api/commandes)
+const atelierRoutes = require("./routes/atelierRoutes");              // les adresses de l'Atelier (/api/couleurs, /api/creations)
 const app = express();                              // on crée l'application serveur
 const PORT = process.env.PORT || 3000;              // le port lu dans .env, sinon 3000
 
@@ -31,7 +32,8 @@ app.get("/api/test", async (req, res) => {          // quand on ouvre http://loc
 app.use("/api", authRoutes);                        // branche les routes des comptes, toutes préfixées par /api
 app.use("/api", annonceRoutes);                     // branche les routes des annonces
 app.use("/api", compteRoutes);                      // branche les routes de « Mon compte »
-
+app.use("/api", boutiqueRoutes);                  // branche les routes de la boutique
+app.use("/api", atelierRoutes);                   // branche les routes de l'Atelier
 app.listen(PORT, () => {                            // démarre le serveur : il attend les demandes sur le port 3000
   console.log(`Serveur ShoeRoom lancé sur http://localhost:${PORT}`); // le message que vous voyez dans le terminal
 });
