@@ -505,9 +505,16 @@ a { color: var(--accent); }
   justify-content: center;
   color: var(--gris);
   font-size: 14px;
+  overflow: hidden;                                              /* coupe ce qui dépasse : la carte garde son format 4:3 */
 }
 
-.carte-photo img { width: 100%; height: 100%; object-fit: cover; }
+.carte-photo img {
+  position: absolute;                                            /* l'image remplit le cadre sans l'agrandir */
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;                                             /* recadre la photo (verticale ou horizontale) sans la déformer */
+}
 
 /* Badge Neuves / Occasion */
 .badge {
@@ -759,7 +766,236 @@ a { color: var(--accent); }
 .badge-achetee { background: var(--accent); color: var(--blanc); }
 
 /* =========================================================
-   13. TABLETTE ET TÉLÉPHONE
+   13. BOUTIQUE (boutique.html et modele.html)
+   ========================================================= */
+
+.page-boutique { max-width: 1200px; margin: 0 auto; padding: 32px 20px 80px; }
+
+/* Barre des filtres : marques à gauche, pointure et case à droite */
+.barre-filtres {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.puces { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Une « puce » = un bouton arrondi de filtre */
+.puce {
+  padding: 8px 16px;
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  background: var(--blanc);
+  font-family: var(--corps);
+  font-size: 14px;
+  color: var(--texte);
+  cursor: pointer;
+}
+.puce:hover { border-color: var(--accent); }
+.puce.actif { background: var(--texte); border-color: var(--texte); color: var(--blanc); }
+
+.filtres-droite { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.filtre-pointure { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; }
+.filtre-pointure select {
+  padding: 8px 10px;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  background: var(--blanc);
+  font-family: var(--corps);
+}
+.case { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+
+/* Badge « Personnalisable » sur les cartes */
+.badge-perso { background: var(--accent); color: var(--blanc); }
+
+/* --- Page d'un modèle --- */
+.ligne-marque { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; }
+.logo-marque-mini { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--bordure); }
+
+.choix-pointures { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+
+.pointure {
+  min-width: 52px;
+  padding: 10px 0;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  background: var(--blanc);
+  font-family: var(--corps);
+  font-size: 15px;
+  cursor: pointer;
+}
+.pointure:hover { border-color: var(--texte); }
+.pointure.actif { border: 2px solid var(--accent); font-weight: 600; }
+
+.zone-commande .bouton,
+.zone-commande .bouton-principal { width: 100%; text-align: center; }
+.zone-commande .bouton:disabled { opacity: 0.45; cursor: not-allowed; }
+.aide-commande { color: var(--gris); font-size: 13px; margin: 8px 0 0; }
+
+/* Lien « Personnaliser dans l'Atelier » (bouton clair, sous la commande) */
+.bouton-secondaire-clair {
+  display: block;
+  margin-top: 14px;
+  padding: 13px;
+  border: 1px solid var(--texte);
+  border-radius: 8px;
+  text-align: center;
+  color: var(--texte);
+  text-decoration: none;
+  font-weight: 600;
+}
+.bouton-secondaire-clair:hover { background: var(--texte); color: var(--blanc); }
+
+/* =========================================================
+   14. ATELIER (atelier.html)
+   ========================================================= */
+
+.page-atelier {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;                             /* la chaussure à gauche, les choix à droite */
+  gap: 40px;
+  align-items: start;
+}
+
+/* --- La scène : la chaussure --- */
+.scene {
+  position: sticky;                                              /* la chaussure reste visible quand on fait défiler les choix */
+  top: 20px;
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: 16px;
+  padding: 28px;
+}
+
+.scene-chaussure {
+  background: radial-gradient(ellipse at center, #FFFFFF 0%, #EFEAE2 75%);
+  border-radius: 12px;
+  padding: 24px 12px;
+}
+
+.chaussure { display: block; width: 100%; height: auto; }
+.chaussure * { pointer-events: none; }                           /* les ombres et coutures ne captent pas le clic… */
+.chaussure [data-zone],
+.chaussure [data-zone] * { pointer-events: visiblePainted; }      /* …seules les 6 zones sont cliquables */
+.chaussure [data-zone] { cursor: pointer; transition: fill 0.25s, stroke 0.25s; } /* le changement de couleur est fondu */
+
+/* La zone en cours : un contour camel en pointillés qui défile */
+.chaussure path[data-zone].zone-active {
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-dasharray: 9 6;
+  animation: defile 1s linear infinite;
+}
+.chaussure g[data-zone].zone-active { filter: drop-shadow(0 0 3px var(--accent)); }
+
+@keyframes defile { to { stroke-dashoffset: -30; } }
+
+@media (prefers-reduced-motion: reduce) {                        /* respecte les personnes qui ne veulent pas d'animation */
+  .chaussure path[data-zone].zone-active { animation: none; }
+  .chaussure [data-zone] { transition: none; }
+}
+
+.scene-aide { color: var(--gris); font-size: 13px; text-align: center; margin: 14px 0 10px; }
+
+/* Récapitulatif des couleurs sous la chaussure */
+.recap-zones {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px 16px;
+  font-size: 14px;
+}
+.recap-zones li { display: flex; align-items: center; gap: 8px; }
+.recap-zones strong { font-weight: 600; }
+
+.pastille {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+}
+
+/* --- Le panneau des choix --- */
+.etape-atelier { padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid var(--bordure); }
+.etape-atelier:last-child { border-bottom: none; }
+
+.etape-atelier h2 {
+  font-family: var(--titre);
+  font-size: 20px;
+  margin: 0 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.etape-atelier h2 span {                                         /* le numéro de l'étape dans un rond */
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--texte);
+  color: var(--blanc);
+  font-family: var(--corps);
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.etape-atelier h2 em { font-family: var(--corps); font-style: normal; font-size: 14px; color: var(--gris); font-weight: 400; }
+
+/* Les 6 boutons des zones */
+.choix-zones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+.zone-bouton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  background: var(--blanc);
+  font-family: var(--corps);
+  font-size: 14px;
+  cursor: pointer;
+}
+.zone-bouton:hover { border-color: var(--texte); }
+.zone-bouton.actif { border: 2px solid var(--accent); font-weight: 600; }
+
+/* La palette des couleurs */
+.palette { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.teinte {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.teinte:hover { transform: scale(1.12); }
+.teinte.actif { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.prix-atelier { font-size: 18px; margin: 4px 0 16px; }
+
+.actions-atelier .bouton,
+.actions-atelier .bouton-principal { width: 100%; text-align: center; }
+.actions-atelier .bouton-secondaire-clair {                      /* « Enregistrer sans commander » : même largeur */
+  width: 100%;
+  background: none;
+  font-family: var(--corps);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* =========================================================
+   15. TABLETTE ET TÉLÉPHONE
    ========================================================= */
 
 /* Tablette : les cartes passent les unes sous les autres */
@@ -768,6 +1004,8 @@ a { color: var(--accent); }
   .etapes { grid-template-columns: 1fr; }
   .page-annonces { grid-template-columns: 1fr; }
   .detail { grid-template-columns: 1fr; gap: 28px; }
+  .page-atelier { grid-template-columns: 1fr; }
+  .scene { position: static; }
   .nav-principale { gap: 20px; }
 }
 
@@ -785,4 +1023,7 @@ a { color: var(--accent); }
   .detail-infos h1 { font-size: 28px; }
   .carte-vendre { padding: 24px; }
   .barre-compte { flex-direction: column; align-items: flex-start; }
+  .barre-filtres { flex-direction: column; align-items: flex-start; }
+  .choix-zones { grid-template-columns: repeat(2, 1fr); }
+  .recap-zones { grid-template-columns: repeat(2, 1fr); }
 }

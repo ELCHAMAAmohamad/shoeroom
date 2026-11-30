@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier — ShoeRoom</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="entete">
+    <a href="index.html" class="logo">ShoeRoom</a>
+    <nav class="nav-principale">
+      <a href="annonces.html">Annonces</a>
+      <a href="boutique.html">Boutique</a>
+      <a href="atelier.html" class="actif">Atelier</a>
+    </nav>
+    <nav class="menu" id="menu">
+      <a href="connexion.html">Connexion</a>
+      <a href="inscription.html" class="lien-bouton">Inscription</a>
+    </nav>
+  </header>
+
+  <!-- ===== TITRE DE LA PAGE ===== -->
+  <section class="page-titre">
+    <h1>L'Atelier</h1>
+    <p>Choisissez un modèle, puis la couleur de chaque partie. Votre paire change en direct.</p>
+  </section>
+
+  <main class="page-atelier">
+
+    <!-- ===== À GAUCHE : LA CHAUSSURE ===== -->
+    <section class="scene" aria-label="Aperçu de votre paire">
+      <div class="scene-chaussure">
+        <!-- Le dessin SVG : chaque partie a un attribut data-zone (arriere, milieu, avant, bout, semelle, lacets) -->
+        <svg class="chaussure" id="chaussure" xmlns="http://www.w3.org/2000/svg" viewBox="20 20 570 260" role="img" aria-label="Chaussure ShoeRoom">
+          <defs>
+            <clipPath id="clip-tige"><path d="M50,214 C40,186 36,150 44,120 C50,102 62,92 78,90 C96,90 114,98 134,100 C152,102 170,96 184,84 C194,76 200,70 208,66 C232,78 266,102 304,124 C352,150 420,168 480,178 C522,186 552,194 566,206 C570,212 566,214 560,214 Z"/></clipPath>
+            <linearGradient id="volume" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
+              <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+              <stop offset="1" stop-color="#000" stop-opacity=".18"/>
+            </linearGradient>
+            <radialGradient id="ombre" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#000" stop-opacity=".28"/>
+              <stop offset="1" stop-color="#000" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="305" cy="258" rx="270" ry="18" fill="url(#ombre)"/>
+          <!-- Languette (même couleur que le milieu) -->
+          <path class="zone" data-zone="milieu" fill="#FFFFFF" d="M188,96 C186,78 192,62 204,56 C214,51 228,54 230,64 C232,74 228,86 222,100 Z"/>
+          <!-- La tige, découpée en zones -->
+          <g clip-path="url(#clip-tige)">
+            <path id="zone-milieu" class="zone" data-zone="milieu" fill="#FFFFFF" d="M0,0 H600 V240 H0 Z"/>
+            <path id="zone-avant" class="zone" data-zone="avant" fill="#FFFFFF" d="M300,240 C306,200 318,160 344,128 L620,110 L620,240 Z"/>
+            <path id="zone-bout" class="zone" data-zone="bout" fill="#B5835A" d="M462,240 C462,214 474,192 500,182 L620,170 L620,240 Z"/>
+            <path id="zone-arriere" class="zone" data-zone="arriere" fill="#B5835A" d="M0,240 V40 H92 C114,90 128,150 132,240 Z"/>
+            <!-- coutures -->
+            <path d="M308,236 C314,198 326,162 350,132" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="2" stroke-dasharray="6 5"/>
+            <path d="M470,236 C470,214 480,196 504,188" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="2" stroke-dasharray="6 5"/>
+            <path d="M122,236 C118,156 106,96 86,60" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="2" stroke-dasharray="6 5"/>
+            <!-- col rembourré -->
+            <path d="M44,120 C50,102 62,92 78,90 C96,90 114,98 134,100 C152,102 170,96 184,84" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="8" stroke-linecap="round"/>
+            <!-- volume (lumière en haut, ombre en bas) -->
+            <rect x="0" y="40" width="600" height="200" fill="url(#volume)"/>
+          </g>
+          <path d="M50,214 C40,186 36,150 44,120 C50,102 62,92 78,90 C96,90 114,98 134,100 C152,102 170,96 184,84 C194,76 200,70 208,66 C232,78 266,102 304,124 C352,150 420,168 480,178 C522,186 552,194 566,206 C570,212 566,214 560,214 Z" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/>
+          <!-- Tirette du talon (couleur de l'arrière) -->
+          <path class="zone" data-zone="arriere" fill="#B5835A" d="M42,126 C40,112 42,96 48,88 C54,82 62,84 62,92 L60,126 Z"/>
+          <path d="M42,126 C40,112 42,96 48,88 C54,82 62,84 62,92 L60,126 Z" fill="#000" fill-opacity=".12"/>
+          <!-- œillets -->
+          <g fill="#000" fill-opacity=".45"><circle cx="222" cy="84" r="4"/><circle cx="250" cy="102" r="4"/><circle cx="278" cy="120" r="4"/><circle cx="306" cy="136" r="4"/><circle cx="334" cy="150" r="4"/><circle cx="238" cy="74" r="4"/><circle cx="268" cy="92" r="4"/><circle cx="298" cy="110" r="4"/><circle cx="328" cy="126" r="4"/><circle cx="356" cy="140" r="4"/></g>
+          <!-- Lacets -->
+          <g id="zone-lacets" class="zone" data-zone="lacets" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" fill="none">
+            <path d="M218,90 L242,68"/>
+            <path d="M246,108 L272,86"/>
+            <path d="M274,126 L302,104"/>
+            <path d="M302,142 L332,120"/>
+            <path d="M330,156 L360,134"/>
+            <path d="M236,72 C222,52 200,48 194,62 C190,72 206,76 230,74" stroke-width="6"/>
+            <path d="M232,76 C226,92 214,104 206,110" stroke-width="6"/>
+          </g>
+          <g stroke="#000" stroke-opacity=".2" stroke-width="1.5" fill="none"><path d="M218,94 L242,72"/><path d="M246,112 L272,90"/><path d="M274,130 L302,108"/><path d="M302,146 L332,124"/><path d="M330,160 L360,138"/></g>
+          <!-- Semelle -->
+          <path id="zone-semelle" class="zone" data-zone="semelle" fill="#F2E8D5" d="M40,206 C34,222 40,240 60,244 L540,244 C566,242 580,226 574,206 C566,214 552,216 530,216 L64,216 C54,216 46,212 40,206 Z"/>
+          <path d="M42,232 C48,240 54,244 60,244 L540,244 C556,243 568,238 574,228 Z" fill="#000" fill-opacity=".14"/>
+          <path d="M60,226 H548" stroke="#000" stroke-opacity=".22" stroke-width="2" stroke-dasharray="7 6"/>
+        </svg>
+      </div>
+      <p class="scene-aide">Astuce : cliquez directement sur une partie de la chaussure pour la choisir.</p>
+      <ul class="recap-zones" id="recap-zones"></ul>
+    </section>
+
+    <!-- ===== À DROITE : LES CHOIX ===== -->
+    <section class="panneau">
+
+      <div class="etape-atelier">
+        <h2><span>1</span> Le modèle</h2>
+        <div class="puces" id="choix-modeles"></div>
+      </div>
+
+      <div class="etape-atelier">
+        <h2><span>2</span> La partie à colorier</h2>
+        <div class="choix-zones" id="choix-zones"></div>
+      </div>
+
+      <div class="etape-atelier">
+        <h2><span>3</span> La couleur <em id="couleur-choisie"></em></h2>
+        <div class="palette" id="palette"></div>
+      </div>
+
+      <div class="etape-atelier">
+        <h2><span>4</span> Votre paire</h2>
+        <div class="champ-double">
+          <div class="champ">
+            <label for="crea-size">Pointure</label>
+            <select id="crea-size"></select>
+          </div>
+          <div class="champ">
+            <label for="crea-nom">Nom de la création</label>
+            <input type="text" id="crea-nom" maxlength="100" placeholder="Ma création">
+          </div>
+        </div>
+        <p class="prix-atelier">Prix : <strong id="crea-prix"></strong></p>
+
+        <!-- Les actions : remplies par js/atelier.js selon visiteur ou membre -->
+        <div class="actions-atelier" id="actions-atelier"></div>
+        <button type="button" class="bouton-lien" id="reinitialiser">Revenir aux couleurs d'origine</button>
+        <p class="message" id="message"></p>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer class="pied">
+    <a href="index.html" class="logo">ShoeRoom</a>
+    <p class="pied-copyright">© 2026 ShoeRoom — Projet M1 IHM 2D</p>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/atelier.js"></script>
+</body>
+</html>
