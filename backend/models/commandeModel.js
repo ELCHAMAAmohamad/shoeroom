@@ -1,7 +1,7 @@
 // models/commandeModel.js — requêtes SQL sur la table commandes
 const pool = require("../db");                                    // la connexion à la base (db.js)
 
-// Enregistrer une commande (boutique maintenant, atelier plus tard)
+// Enregistrer une commande (boutique ou création de l'Atelier)
 async function creer(commande) {                                  // commande = { type, size, prix, adresse, idModele, idCrea, idUtil }
   const resultat = await pool.query(
     `INSERT INTO commandes
