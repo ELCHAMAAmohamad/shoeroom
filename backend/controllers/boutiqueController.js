@@ -60,8 +60,9 @@ async function commanderModele(req, res) {
       modele = await Modele.trouverParId(crea.id_modele_crea);    // le modèle de base de la création
       pointure = crea.size_crea;                                  // la pointure enregistrée avec la création
     } else {                                                      // --- commande boutique ---
-      if (!idModele || !size) {
-        return res.status(400).json({ message: "Le modèle et la pointure sont obligatoires." });      }
+            if (!idModele || !size) {
+        return res.status(400).json({ message: "Le modèle et la pointure sont obligatoires." });
+      }
       modele = await Modele.trouverParId(idModele);
       if (!modele) {
         return res.status(404).json({ message: "Modèle introuvable." });

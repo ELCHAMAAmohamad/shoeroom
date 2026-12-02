@@ -1,4 +1,4 @@
-// routes/compteRoutes.js — adresses de « Mon compte »
+
 const express = require("express");                             // routes/compteRoutes.js — adresses de « Mon compte »
 const { mesAnnonces, mesAchats } = require("../controllers/compteController"); // les 2 fonctions du controller
 const { verifierConnexion } = require("../middlewares/authMiddleware"); // le vigile du jeton
