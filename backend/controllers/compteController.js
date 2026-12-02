@@ -1,3 +1,4 @@
+// controllers/compteController.js — logique de « Mon compte » : mes annonces, mes achats
 const Annonce = require("../models/annonceModel");                // requêtes SQL des annonces
 const Achat = require("../models/achatModel");                    // requêtes SQL des achats
 
