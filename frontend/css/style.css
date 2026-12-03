@@ -1068,4 +1068,15 @@ a { color: var(--accent); }
 .carte-infos .bouton { margin-top: 8px; }                          /* bouton « Commander » sous le prix */
 .commande-creation { margin: 12px 0 0; }                           /* le petit formulaire d'adresse */
 .commande-creation input { margin-bottom: 10px; }
+
+
+/* =========================================================
+   18. MODIFIER / SUPPRIMER SON ANNONCE (annonce_detail.html)
+   ========================================================= */
+.outils-vendeur { display: flex; gap: 12px; margin-top: 14px; }   /* « Modifier » et « Supprimer » côte à côte */
+.bouton-danger { background: var(--rouge); }                      /* rouge : action qui ne se défait pas (6,7:1 avec le blanc) */
+.bouton-danger:hover { background: #7E2222; }
+.form-modifier { margin-top: 8px; }
+.form-modifier textarea,
+.form-modifier select { width: 100%; }
 }
