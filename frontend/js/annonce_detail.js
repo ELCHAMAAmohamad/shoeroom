@@ -1,4 +1,4 @@
-// js/annonce_detail.js — page annonce_detail.html : afficher le détail d'une annonce
+// js/annonce_detail.js — page annonce_detail.html : afficher le détail d'une annonce ; le vendeur peut la modifier ou la supprimer
 
 const messagePage = document.getElementById("message-page");    // « Chargement… » ou message d'erreur
 const detail = document.getElementById("detail");                // le bloc du détail (caché au départ)
@@ -61,7 +61,7 @@ function afficherZoneAchat(annonce) {                             // choisit ce 
   } else if (!utilisateur) {                                      // visiteur non connecté
     zone.innerHTML = '<a href="connexion.html" class="bouton-principal">Se connecter pour acheter</a>'; // visiteur : lien vers la connexion
   } else if (utilisateur.id === annonce.id_vendeur_annonce) {     // c'est le vendeur lui-même
-    zone.innerHTML = '<p class="info-achat">C\'est votre annonce.</p>'; // vendeur : il ne peut pas acheter
+    afficherOutilsVendeur(annonce);                               // vendeur : modifier ou supprimer (partie 6)
   } else {                                                        // membre connecté : il peut acheter
     afficherBoutonAcheter(annonce);                               // membre : affiche le bouton « Acheter » (partie 5)
   }
@@ -116,7 +116,126 @@ async function acheter(annonce) {                                 // 3e étape :
   }
 }
 
-// ===== 6. CHARGER ET AFFICHER L'ANNONCE =====
+// ===== 6. LE VENDEUR : MODIFIER OU SUPPRIMER SON ANNONCE =====
+function afficherOutilsVendeur(annonce) {                         // ce que voit le vendeur sous ses informations
+  const zone = document.getElementById("zone-achat");
+  zone.innerHTML = `
+    <p class="info-achat">C'est votre annonce.</p>
+    <div class="outils-vendeur">
+      <button type="button" class="bouton" id="bouton-modifier">Modifier</button>
+      <button type="button" class="bouton bouton-danger" id="bouton-supprimer">Supprimer</button>
+    </div>
+  `;
+  document.getElementById("bouton-modifier").addEventListener("click", () => afficherFormulaireModifier(annonce));
+  document.getElementById("bouton-supprimer").addEventListener("click", () => demanderSuppression(annonce));
+}
+
+function afficherFormulaireModifier(annonce) {                    // formulaire déjà rempli avec les valeurs actuelles
+  const zone = document.getElementById("zone-achat");
+  zone.innerHTML = `
+    <form class="form-modifier" id="form-modifier" novalidate>
+      <div class="champ"><label for="m-titre">Titre</label><input type="text" id="m-titre" maxlength="100" required></div>
+      <div class="champ"><label for="m-marque">Marque</label><input type="text" id="m-marque" maxlength="50" required></div>
+      <div class="champ"><label for="m-size">Pointure</label><input type="number" id="m-size" min="30" max="50" step="0.5" required></div>
+      <div class="champ"><label for="m-prix">Prix (€)</label><input type="number" id="m-prix" min="0" step="0.01" required></div>
+      <div class="champ"><label for="m-etat">État</label>
+        <select id="m-etat" required><option value="neuves">Neuves</option><option value="occasion">Occasion</option></select></div>
+      <div class="champ"><label for="m-description">Description</label><textarea id="m-description" rows="4"></textarea></div>
+      <div class="boutons-achat">
+        <button type="submit" class="bouton" id="bouton-enregistrer">Enregistrer</button>
+        <button type="button" class="bouton-lien" id="bouton-annuler-modif">Annuler</button>
+      </div>
+      <p class="message" id="message"></p>
+    </form>
+  `;
+  document.getElementById("m-titre").value = annonce.titre_annonce; // .value : le texte est mis tel quel (pas de HTML)
+  document.getElementById("m-marque").value = annonce.marque_annonce;
+  document.getElementById("m-size").value = Number(annonce.size_annonce);
+  document.getElementById("m-prix").value = Number(annonce.prix_annonce);
+  document.getElementById("m-etat").value = annonce.etat_annonce;
+  document.getElementById("m-description").value = annonce.description_annonce || "";
+  document.getElementById("m-titre").focus();                     // le curseur va dans le premier champ
+
+  document.getElementById("bouton-annuler-modif").addEventListener("click", () => afficherOutilsVendeur(annonce)); // Annuler : on revient aux 2 boutons
+  document.getElementById("form-modifier").addEventListener("submit", (e) => {
+    e.preventDefault();                                           // empêche le rechargement de la page
+    enregistrerModification(annonce);
+  });
+}
+
+async function enregistrerModification(annonce) {                 // envoie les nouvelles valeurs au serveur
+  const champs = {
+    titre: document.getElementById("m-titre").value.trim(),
+    marque: document.getElementById("m-marque").value.trim(),
+    size: document.getElementById("m-size").value,
+    prix: document.getElementById("m-prix").value,
+    etat: document.getElementById("m-etat").value,
+    description: document.getElementById("m-description").value.trim(),
+  };
+  if (!champs.titre || !champs.marque || !champs.size || !champs.prix) { // retour immédiat (le serveur revérifie)
+    afficherMessage("Titre, marque, pointure et prix sont obligatoires.", "erreur");
+    return;
+  }
+  const bouton = document.getElementById("bouton-enregistrer");
+  bouton.disabled = true;                                         // pas de double envoi
+  try {
+    const reponse = await fetch("/api/annonces/" + annonce.id_annonce, {
+      method: "PUT",                                              // PUT = remplacer les informations
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + getJeton() }, // le jeton prouve que je suis le vendeur
+      body: JSON.stringify(champs),
+    });
+    const resultat = await reponse.json();
+    if (reponse.ok) {                                             // 200 : modifiée
+      afficherMessage("Annonce modifiée.", "succes");
+      setTimeout(() => window.location.reload(), 800);            // recharge la page pour afficher les nouvelles valeurs
+    } else {                                                      // 400, 403, 409 ou 401
+      afficherMessage(resultat.message, "erreur");
+      bouton.disabled = false;
+    }
+  } catch (erreur) {
+    afficherMessage("Impossible de joindre le serveur.", "erreur");
+    bouton.disabled = false;
+  }
+}
+
+function demanderSuppression(annonce) {                           // on demande toujours confirmation avant de supprimer
+  const zone = document.getElementById("zone-achat");
+  zone.innerHTML = `
+    <p class="question-achat" id="question-suppression"></p>
+    <div class="boutons-achat">
+      <button type="button" class="bouton bouton-danger" id="bouton-confirmer-suppr">Supprimer définitivement</button>
+      <button type="button" class="bouton-lien" id="bouton-annuler-suppr">Annuler</button>
+    </div>
+    <p class="message" id="message"></p>
+  `;
+  document.getElementById("question-suppression").textContent = "Supprimer « " + annonce.titre_annonce + " » ? Les photos seront effacées."; // textContent = protection XSS
+  document.getElementById("bouton-annuler-suppr").addEventListener("click", () => afficherOutilsVendeur(annonce));
+  document.getElementById("bouton-confirmer-suppr").addEventListener("click", () => supprimer(annonce));
+}
+
+async function supprimer(annonce) {
+  const bouton = document.getElementById("bouton-confirmer-suppr");
+  bouton.disabled = true;
+  try {
+    const reponse = await fetch("/api/annonces/" + annonce.id_annonce, {
+      method: "DELETE",                                           // DELETE = supprimer
+      headers: { Authorization: "Bearer " + getJeton() },
+    });
+    const resultat = await reponse.json();
+    if (reponse.ok) {                                             // 200 : supprimée
+      afficherMessage("Annonce supprimée. Retour à Mon compte…", "succes");
+      setTimeout(() => window.location.replace("mon-compte.html"), 1000); // replace : la flèche Retour ne ramène pas sur une annonce supprimée
+    } else {
+      afficherMessage(resultat.message, "erreur");
+      bouton.disabled = false;
+    }
+  } catch (erreur) {
+    afficherMessage("Impossible de joindre le serveur.", "erreur");
+    bouton.disabled = false;
+  }
+}
+
+// ===== 7. CHARGER ET AFFICHER L'ANNONCE =====
 async function chargerAnnonce() {                                 // appelée au chargement de la page
   if (!idAnnonce) {                                               // pas de ?id= dans l'adresse
     messagePage.textContent = "Aucune annonce choisie.";          // message à la place du détail
@@ -153,5 +272,5 @@ async function chargerAnnonce() {                                 // appelée au
   }
 }
 
-// ===== 7. AU CHARGEMENT DE LA PAGE =====
+// ===== 8. AU CHARGEMENT DE LA PAGE =====
 chargerAnnonce();                                                 // lance tout au chargement de la page

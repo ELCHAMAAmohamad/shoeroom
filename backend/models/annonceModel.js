@@ -100,4 +100,21 @@ async function listerParVendeur(idVendeur) {
   );
 }
 
-module.exports = { lister, trouverParId, listerPhotos, creer, ajouterPhoto, listerParVendeur }; // partagées avec les controllers
+// Modifier les informations d'une annonce (les photos ne changent pas)
+async function modifier(id, annonce) {
+  await pool.query(
+    `UPDATE annonces
+     SET titre_annonce = ?, marque_annonce = ?, size_annonce = ?, prix_annonce = ?,
+         etat_annonce = ?, description_annonce = ?
+     WHERE id_annonce = ?`,                                        // 6 valeurs à changer + le numéro de l'annonce
+    [annonce.titre, annonce.marque, annonce.size, annonce.prix,
+     annonce.etat, annonce.description || null, id]
+  );
+}
+
+// Supprimer une annonce : ses photos et favoris partent avec (ON DELETE CASCADE)
+async function supprimer(id) {
+  await pool.query("DELETE FROM annonces WHERE id_annonce = ?", [id]);
+}
+
+module.exports = { lister, trouverParId, listerPhotos, creer, ajouterPhoto, listerParVendeur, modifier, supprimer }; // partagées avec les controllers

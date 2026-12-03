@@ -1,5 +1,6 @@
 // controllers/annonceController.js — logique des annonces : vérifier, décider, répondre
 const fs = require("fs");                                         // outil de Node pour supprimer des fichiers
+const path = require("path");                                     // pour retrouver le dossier uploads
 const Achat = require("../models/achatModel");                    // requêtes SQL des achats
 const Annonce = require("../models/annonceModel");                // requêtes SQL des annonces
 
@@ -100,4 +101,63 @@ async function acheterAnnonce(req, res) {
   }
 }
 
-module.exports = { listerAnnonces, voirAnnonce, publierAnnonce, acheterAnnonce }; // partagées avec annonceRoutes.js
+// Vérifier les champs d'une annonce modifiée ; renvoie un message d'erreur, ou null si tout va bien
+function verifierChamps({ titre, marque, size, prix, etat }) {
+  if (!titre || !marque || !size || !prix || !etat) return "Titre, marque, pointure, prix et état sont obligatoires.";
+  if (isNaN(size) || Number(size) < 30 || Number(size) > 50) return "La pointure doit être entre 30 et 50.";
+  if (isNaN(prix) || Number(prix) < 0) return "Le prix doit être un nombre positif.";
+  if (!["neuves", "occasion"].includes(etat)) return "L'état doit être « neuves » ou « occasion ».";
+  return null;                                                    // aucun problème
+}
+
+// Retrouver l'annonce et vérifier que c'est bien le vendeur qui la change ; renvoie l'annonce, ou null après avoir répondu
+async function annonceDuVendeur(req, res) {
+  const annonce = await Annonce.trouverParId(req.params.id);
+  if (!annonce) {
+    res.status(404).json({ message: "Annonce introuvable." });
+    return null;
+  }
+  if (annonce.id_vendeur_annonce !== req.utilisateur.id) {       // le vendeur vient du JETON
+    res.status(403).json({ message: "Ce n'est pas votre annonce." }); // 403 = interdit
+    return null;
+  }
+  if (annonce.statut_annonce === "vendue") {                     // une paire vendue ne change plus (l'acheteur garde son achat)
+    res.status(409).json({ message: "Cette paire est vendue : l'annonce ne peut plus être changée." });
+    return null;
+  }
+  return annonce;
+}
+
+// PUT /api/annonces/:id  (protégée : seul le vendeur, tant que l'annonce est en vente)
+async function modifierAnnonce(req, res) {
+  try {
+    const champs = req.body || {};                                // { titre, marque, size, prix, etat, description }
+    const erreur = verifierChamps(champs);                        // mêmes règles que pour publier
+    if (erreur) return res.status(400).json({ message: erreur });
+    const annonce = await annonceDuVendeur(req, res);             // existe ? à moi ? encore en vente ?
+    if (!annonce) return;                                         // la réponse (404, 403 ou 409) est déjà partie
+    await Annonce.modifier(annonce.id_annonce, champs);
+    res.json({ message: "Annonce modifiée." });                   // 200 par défaut
+  } catch (erreur) {
+    console.error(erreur);
+    res.status(500).json({ message: "Erreur du serveur." });
+  }
+}
+
+// DELETE /api/annonces/:id  (protégée : seul le vendeur, tant que l'annonce est en vente)
+async function supprimerAnnonce(req, res) {
+  try {
+    const annonce = await annonceDuVendeur(req, res);
+    if (!annonce) return;
+    const photos = await Annonce.listerPhotos(annonce.id_annonce); // on note les fichiers AVANT de supprimer
+    await Annonce.supprimer(annonce.id_annonce);                  // les lignes de photos_annonces partent avec (CASCADE)
+    photos.forEach((p) =>                                         // puis on efface les fichiers de backend/uploads
+      fs.unlink(path.join(__dirname, "..", "uploads", p.chemin_photo), () => {}));
+    res.json({ message: "Annonce supprimée." });
+  } catch (erreur) {
+    console.error(erreur);
+    res.status(500).json({ message: "Erreur du serveur." });
+  }
+}
+
+module.exports = { listerAnnonces, voirAnnonce, publierAnnonce, acheterAnnonce, modifierAnnonce, supprimerAnnonce }; // partagées avec annonceRoutes.js
