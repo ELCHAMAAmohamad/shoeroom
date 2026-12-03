@@ -1059,4 +1059,13 @@ a { color: var(--accent); }
 .champ input:focus-visible,
 .champ textarea:focus-visible,
 .champ select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* =========================================================
+   17. MON COMPTE : MES COMMANDES ET MES CRÉATIONS
+   ========================================================= */
+.onglets { flex-wrap: wrap; }                                      /* 4 onglets : ils passent à la ligne sur téléphone */
+.carte-photo .mini-chaussure { width: 86%; height: auto; }         /* la petite chaussure coloriée, centrée dans la carte */
+.carte-infos .bouton { margin-top: 8px; }                          /* bouton « Commander » sous le prix */
+.commande-creation { margin: 12px 0 0; }                           /* le petit formulaire d'adresse */
+.commande-creation input { margin-bottom: 10px; }
 }

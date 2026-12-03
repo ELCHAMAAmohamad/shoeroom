@@ -35,6 +35,8 @@
     <div class="onglets" role="tablist">
       <button class="onglet actif" id="onglet-annonces" role="tab" aria-selected="true">Mes annonces <span id="nb-annonces"></span></button>
       <button class="onglet" id="onglet-achats" role="tab" aria-selected="false">Mes achats <span id="nb-achats"></span></button>
+      <button class="onglet" id="onglet-commandes" role="tab" aria-selected="false">Mes commandes <span id="nb-commandes"></span></button>
+      <button class="onglet" id="onglet-creations" role="tab" aria-selected="false">Mes créations <span id="nb-creations"></span></button>
     </div>
 
     <!-- Partie 1 : mes annonces (remplie par js/mon-compte.js) -->
@@ -50,6 +52,21 @@
     <section id="panneau-achats" role="tabpanel" hidden>
       <p class="compteur" id="resume-achats">Chargement…</p>
       <div class="grille-annonces" id="grille-mes-achats"></div>
+    </section>
+
+    <!-- Partie 3 : mes commandes de la boutique et de l'Atelier (remplie par js/mon-compte.js) -->
+    <section id="panneau-commandes" role="tabpanel" hidden>
+      <p class="compteur" id="resume-commandes">Chargement…</p>
+      <div class="grille-annonces" id="grille-mes-commandes"></div>
+    </section>
+
+    <!-- Partie 4 : mes créations de l'Atelier (remplie par js/mon-compte.js) -->
+    <section id="panneau-creations" role="tabpanel" hidden>
+      <div class="barre-compte">
+        <p class="compteur" id="resume-creations">Chargement…</p>
+        <a href="atelier.html" class="bouton-principal">Créer une paire</a>
+      </div>
+      <div class="grille-annonces" id="grille-mes-creations"></div>
     </section>
 
   </main>
