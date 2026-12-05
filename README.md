@@ -3,7 +3,7 @@
 **Application Web de chaussures en trois parties : des annonces entre membres, une boutique de marques maison et un Atelier pour colorier sa propre paire.**
 
 Projet M1 — UE IHM 2D (UBO, Département d'Informatique), réalisé seul par **ELCHAMAA Mohamad**.
-Version actuelle : **v2.0** (Boutique et Atelier).
+Version actuelle : **v3.0** (Boutique et Atelier).
 
 ![Boutique ShoeRoom](docs/captures/boutique.png)
 
@@ -48,7 +48,10 @@ Regarder est public ; agir (vendre, acheter, commander) demande d'être connect�
 - Fiche d'un modèle : choix de la pointure et commande avec adresse de livraison
 - Atelier : choix du modèle, de la partie (arrière, milieu, avant, bout, semelle, lacets) et de la couleur, aperçu en direct, enregistrement et commande
 - Pages responsives (ordinateur, tablette, téléphone)
-
+- Mon compte : mes annonces, mes achats, mes commandes et mes créations (commander une création depuis son compte)
+- Modifier et supprimer son annonce (réservé au vendeur, tant qu'elle n'est pas vendue)
+- Page d'administration : marques et modèles en lecture, actions en maquette d'interface
+- Accessibilité : contrastes WCAG AA (≥ 4,5:1) et contour visible à la navigation au clavier
 ## Captures d'écran
 
 | Boutique | Atelier |
@@ -211,10 +214,10 @@ Chaque tâche suit la même routine : branche depuis `develop`, commits courts p
 
 ## Suite du projet
 
-- [ ] Mon compte : mes commandes et mes créations
-- [ ] Page d'administration (marques, modèles, commandes)
-- [ ] Modifier et supprimer son annonce
-- [ ] Améliorer les contrastes et le focus clavier (WCAG AA)
+- [x] Mon compte : mes commandes et mes créations
+- [x] Modifier et supprimer son annonce
+- [x] Contrastes et focus clavier (WCAG AA)
+- [ ] Brancher les actions de la page d'administration (ajouter, modifier, supprimer marques et modèles ; liste de toutes les commandes)
 
 ---
 
