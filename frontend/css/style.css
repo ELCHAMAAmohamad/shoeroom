@@ -1027,6 +1027,7 @@ a { color: var(--accent); }
   .barre-filtres { flex-direction: column; align-items: flex-start; }
   .choix-zones { grid-template-columns: repeat(2, 1fr); }
   .recap-zones { grid-template-columns: repeat(2, 1fr); }
+}
   
 /* =========================================================
    16. ACCESSIBILITÉ (contrastes WCAG AA et focus clavier)
@@ -1079,4 +1080,67 @@ a { color: var(--accent); }
 .form-modifier { margin-top: 8px; }
 .form-modifier textarea,
 .form-modifier select { width: 100%; }
+
+/* =========================================================
+   19. ADMINISTRATION (admin.html) — maquette
+   ========================================================= */
+.bandeau-maquette {                                              /* prévient que les actions ne sont pas branchées */
+  padding: 12px 16px;
+  margin: 0 0 24px;
+  background: #F9EEDA;
+  border: 1px solid #E8D3A8;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.tableau-conteneur { overflow-x: auto; margin-bottom: 32px; }   /* sur téléphone, le tableau défile au lieu de déborder */
+.tableau-admin { width: 100%; border-collapse: collapse; background: var(--blanc); border: 1px solid var(--bordure); border-radius: 8px; }
+.tableau-admin th { text-align: left; font-size: 13px; color: var(--gris); font-weight: 600; padding: 12px 14px; border-bottom: 1px solid var(--bordure); }
+.tableau-admin td { padding: 12px 14px; border-bottom: 1px solid var(--bordure); font-size: 15px; vertical-align: middle; }
+.tableau-admin tr:last-child td { border-bottom: none; }
+.tableau-vide { text-align: center; color: var(--gris); padding: 28px; }
+.vignette { width: 72px; height: 48px; object-fit: cover; border-radius: 6px; background: #EFEAE3; }
+
+.actions-ligne { white-space: nowrap; }
+.bouton-petit {
+  padding: 6px 12px;
+  margin-right: 6px;
+  font-family: var(--corps);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--blanc);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.bouton-petit:hover { background: var(--accent); color: var(--blanc); }
+.bouton-petit-danger { color: var(--rouge); border-color: var(--rouge); }
+.bouton-petit-danger:hover { background: var(--rouge); color: var(--blanc); }
+
+.form-admin { max-width: none; }                                  /* le formulaire prend toute la largeur */
+.form-admin h2 { font-family: var(--titre); margin: 0 0 18px; }
+.grille-form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 24px; }
+.champ-case { display: flex; align-items: center; gap: 10px; padding-top: 28px; }
+.champ-case label { margin: 0; }
+
+.avis {                                                           /* message en bas de l'écran */
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 20px);
+  margin: 0;
+  padding: 12px 20px;
+  background: var(--texte);
+  color: var(--blanc);
+  border-radius: 8px;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.avis.visible { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 600px) {
+  .grille-form { grid-template-columns: 1fr; }
 }
