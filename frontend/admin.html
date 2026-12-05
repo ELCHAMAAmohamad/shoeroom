@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration — ShoeRoom</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="entete">
+    <a href="index.html" class="logo">ShoeRoom</a>
+    <nav class="nav-principale">
+      <a href="annonces.html">Annonces</a>
+      <a href="boutique.html">Boutique</a>
+      <a href="atelier.html">Atelier</a>
+    </nav>
+    <nav class="menu" id="menu">
+      <a href="connexion.html">Connexion</a>
+      <a href="inscription.html" class="lien-bouton">Inscription</a>
+    </nav>
+  </header>
+
+  <!-- ===== TITRE DE LA PAGE ===== -->
+  <section class="page-titre">
+    <h1>Administration</h1>
+    <p>Gérer les marques, les modèles de la boutique et les commandes.</p>
+  </section>
+
+  <main class="page-compte">
+
+    <!-- Bandeau : on prévient que les actions ne sont pas encore branchées -->
+    <p class="bandeau-maquette" role="note">
+      <strong>Maquette d'interface.</strong> Les listes affichent les vraies données ; les boutons d'action seront branchés au serveur dans une prochaine version.
+    </p>
+
+    <!-- Les onglets -->
+    <div class="onglets" role="tablist">
+      <button class="onglet actif" id="onglet-marques" role="tab" aria-selected="true">Marques <span id="nb-marques"></span></button>
+      <button class="onglet" id="onglet-modeles" role="tab" aria-selected="false">Modèles <span id="nb-modeles"></span></button>
+      <button class="onglet" id="onglet-commandes" role="tab" aria-selected="false">Commandes</button>
+    </div>
+
+    <!-- Partie 1 : les marques -->
+    <section id="panneau-marques" role="tabpanel">
+      <div class="barre-compte">
+        <p class="compteur" id="resume-marques">Chargement…</p>
+        <button type="button" class="bouton-principal action-maquette">+ Ajouter une marque</button>
+      </div>
+      <div class="tableau-conteneur">
+        <table class="tableau-admin">
+          <thead>
+            <tr><th scope="col">Marque</th><th scope="col">Description</th><th scope="col">Modèles</th><th scope="col">Actions</th></tr>
+          </thead>
+          <tbody id="liste-marques"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Partie 2 : les modèles -->
+    <section id="panneau-modeles" role="tabpanel" hidden>
+      <div class="barre-compte">
+        <p class="compteur" id="resume-modeles">Chargement…</p>
+        <button type="button" class="bouton-principal action-maquette">+ Ajouter un modèle</button>
+      </div>
+      <div class="tableau-conteneur">
+        <table class="tableau-admin">
+          <thead>
+            <tr><th scope="col">Image</th><th scope="col">Modèle</th><th scope="col">Marque</th><th scope="col">Prix</th><th scope="col">Pointures</th><th scope="col">Atelier</th><th scope="col">Actions</th></tr>
+          </thead>
+          <tbody id="liste-modeles"></tbody>
+        </table>
+      </div>
+
+      <!-- Le formulaire prévu pour ajouter ou modifier un modèle (maquette) -->
+      <form class="carte form-admin" id="form-modele" novalidate>
+        <h2>Ajouter ou modifier un modèle</h2>
+        <div class="grille-form">
+          <div class="champ"><label for="a-nom">Nom du modèle</label><input type="text" id="a-nom" placeholder="Ex. : Court Classic"></div>
+          <div class="champ"><label for="a-marque">Marque</label><select id="a-marque"></select></div>
+          <div class="champ"><label for="a-prix">Prix (€)</label><input type="number" id="a-prix" min="0" step="0.01" placeholder="79.00"></div>
+          <div class="champ"><label for="a-tailles">Pointures disponibles</label><input type="text" id="a-tailles" placeholder="36,37,38,…,46"></div>
+          <div class="champ"><label for="a-image">Image</label><input type="file" id="a-image" accept="image/jpeg,image/png"></div>
+          <div class="champ champ-case"><input type="checkbox" id="a-perso"><label for="a-perso">Personnalisable dans l'Atelier</label></div>
+        </div>
+        <div class="champ"><label for="a-description">Description</label><textarea id="a-description" rows="3"></textarea></div>
+        <button type="submit" class="bouton">Enregistrer le modèle</button>
+        <p class="message" id="message"></p>
+      </form>
+    </section>
+
+    <!-- Partie 3 : les commandes -->
+    <section id="panneau-commandes" role="tabpanel" hidden>
+      <p class="compteur">Toutes les commandes des membres, de la plus récente à la plus ancienne.</p>
+      <div class="tableau-conteneur">
+        <table class="tableau-admin">
+          <thead>
+            <tr><th scope="col">N°</th><th scope="col">Date</th><th scope="col">Client</th><th scope="col">Type</th><th scope="col">Modèle</th><th scope="col">Pointure</th><th scope="col">Prix</th><th scope="col">Statut</th></tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="8" class="tableau-vide">Liste des commandes : à venir (route réservée à l'administrateur prévue dans la version suivante).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer class="pied">
+    <a href="index.html" class="logo">ShoeRoom</a>
+    <p class="pied-copyright">© 2026 ShoeRoom — Projet M1 IHM 2D</p>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

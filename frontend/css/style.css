@@ -6,9 +6,10 @@
 :root {
   --fond: #FAF8F5;          /* blanc cassé */
   --texte: #1C1C1C;         /* noir doux */
-  --accent: #B5835A;        /* camel / cuir */
-  --accent-fonce: #9A6B45;  /* camel au survol */
-  --gris: #8A8A8A;          /* texte secondaire */
+    --accent: #8F623D;        /* camel foncé : 5:1 sur le fond clair (WCAG AA) */
+  --accent-fonce: #6F4B2E;  /* survol des boutons */
+  --accent-clair: #B5835A;  /* camel clair : seulement sur les fonds noirs (5:1) */
+  --gris: #6B6B6B;          /* texte secondaire : 5:1 sur le fond clair */
   --bordure: #E4DFD8;       /* bordures légères */
   --vert: #3E7C59;          /* succès */
   --rouge: #A32D2D;         /* erreur */
@@ -1026,4 +1027,120 @@ a { color: var(--accent); }
   .barre-filtres { flex-direction: column; align-items: flex-start; }
   .choix-zones { grid-template-columns: repeat(2, 1fr); }
   .recap-zones { grid-template-columns: repeat(2, 1fr); }
+}
+  
+/* =========================================================
+   16. ACCESSIBILITÉ (contrastes WCAG AA et focus clavier)
+   ========================================================= */
+
+/* Sur les fonds noirs (en-tête, accueil, pied de page), on garde le camel clair */
+.menu a:hover,
+.menu .bonjour,
+.nav-principale a:hover,
+.nav-principale a.actif,
+.pied-liens a:hover,
+.carte-atelier .carte-lien { color: var(--accent-clair); }
+
+.menu .lien-bouton,
+.hero-etiquette { border-color: var(--accent-clair); color: var(--accent-clair); }
+
+.menu .lien-bouton:hover { background: var(--accent-clair); color: var(--texte); } /* texte noir sur camel : 5:1 */
+
+.pied { color: #A8A29A; }                                       /* texte du pied de page : 6,7:1 sur le noir */
+
+/* Contour visible quand on navigue au clavier (touche Tab) */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.entete :focus-visible,
+.hero :focus-visible,
+.pied :focus-visible,
+.carte-atelier:focus-visible { outline-color: var(--accent-clair); } /* contour clair sur fond noir */
+
+/* Les champs de formulaire gardent aussi un contour au clavier */
+.champ input:focus-visible,
+.champ textarea:focus-visible,
+.champ select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* =========================================================
+   17. MON COMPTE : MES COMMANDES ET MES CRÉATIONS
+   ========================================================= */
+.onglets { flex-wrap: wrap; }                                      /* 4 onglets : ils passent à la ligne sur téléphone */
+.carte-photo .mini-chaussure { width: 86%; height: auto; }         /* la petite chaussure coloriée, centrée dans la carte */
+.carte-infos .bouton { margin-top: 8px; }                          /* bouton « Commander » sous le prix */
+.commande-creation { margin: 12px 0 0; }                           /* le petit formulaire d'adresse */
+.commande-creation input { margin-bottom: 10px; }
+
+
+/* =========================================================
+   18. MODIFIER / SUPPRIMER SON ANNONCE (annonce_detail.html)
+   ========================================================= */
+.outils-vendeur { display: flex; gap: 12px; margin-top: 14px; }   /* « Modifier » et « Supprimer » côte à côte */
+.bouton-danger { background: var(--rouge); }                      /* rouge : action qui ne se défait pas (6,7:1 avec le blanc) */
+.bouton-danger:hover { background: #7E2222; }
+.form-modifier { margin-top: 8px; }
+.form-modifier textarea,
+.form-modifier select { width: 100%; }
+
+/* =========================================================
+   19. ADMINISTRATION (admin.html) — maquette
+   ========================================================= */
+.bandeau-maquette {                                              /* prévient que les actions ne sont pas branchées */
+  padding: 12px 16px;
+  margin: 0 0 24px;
+  background: #F9EEDA;
+  border: 1px solid #E8D3A8;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.tableau-conteneur { overflow-x: auto; margin-bottom: 32px; }   /* sur téléphone, le tableau défile au lieu de déborder */
+.tableau-admin { width: 100%; border-collapse: collapse; background: var(--blanc); border: 1px solid var(--bordure); border-radius: 8px; }
+.tableau-admin th { text-align: left; font-size: 13px; color: var(--gris); font-weight: 600; padding: 12px 14px; border-bottom: 1px solid var(--bordure); }
+.tableau-admin td { padding: 12px 14px; border-bottom: 1px solid var(--bordure); font-size: 15px; vertical-align: middle; }
+.tableau-admin tr:last-child td { border-bottom: none; }
+.tableau-vide { text-align: center; color: var(--gris); padding: 28px; }
+.vignette { width: 72px; height: 48px; object-fit: cover; border-radius: 6px; background: #EFEAE3; }
+
+.actions-ligne { white-space: nowrap; }
+.bouton-petit {
+  padding: 6px 12px;
+  margin-right: 6px;
+  font-family: var(--corps);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--blanc);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.bouton-petit:hover { background: var(--accent); color: var(--blanc); }
+.bouton-petit-danger { color: var(--rouge); border-color: var(--rouge); }
+.bouton-petit-danger:hover { background: var(--rouge); color: var(--blanc); }
+
+.form-admin { max-width: none; }                                  /* le formulaire prend toute la largeur */
+.form-admin h2 { font-family: var(--titre); margin: 0 0 18px; }
+.grille-form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 24px; }
+.champ-case { display: flex; align-items: center; gap: 10px; padding-top: 28px; }
+.champ-case label { margin: 0; }
+
+.avis {                                                           /* message en bas de l'écran */
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 20px);
+  margin: 0;
+  padding: 12px 20px;
+  background: var(--texte);
+  color: var(--blanc);
+  border-radius: 8px;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.avis.visible { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 600px) {
+  .grille-form { grid-template-columns: 1fr; }
 }
